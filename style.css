@@ -1,0 +1,154 @@
+/* Custom Properties for easy customization */
+:root {
+    --bg: #ffffff;
+    --text: #1a1a1a;
+    --accent: #2563eb;       /* Professional Blue */
+    --accent-soft: #eff6ff;
+    --secondary: #64748b;    /* Slate Gray */
+    --border: #e2e8f0;
+    --mono: "JetBrains Mono", "Fira Code", monospace;
+}
+
+/* Automatic Dark Mode */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: #0f172a;
+        --text: #f1f5f9;
+        --accent: #38bdf8;   /* Bright Blue for Dark Mode */
+        --accent-soft: #1e293b;
+        --secondary: #94a3b8;
+        --border: #1e293b;
+    }
+}
+
+/* Reset & Base Styles */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    margin: 0;
+    padding: 60px 20px;
+    -webkit-font-smoothing: antialiased;
+}
+
+.container {
+    max-width: 750px;
+    margin: 0 auto;
+}
+
+/* Header & Typography */
+header {
+    margin-bottom: 3rem;
+}
+
+h1 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin: 0;
+    letter-spacing: -0.03em;
+}
+
+.subtitle {
+    font-size: 1.15rem;
+    color: var(--secondary);
+    margin: 0.75rem 0 1.5rem 0;
+    max-width: 650px;
+}
+
+.contact-links {
+    display: flex;
+    gap: 15px;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.contact-links a {
+    color: var(--accent);
+    text-decoration: none;
+    transition: opacity 0.2s;
+}
+
+.contact-links a:hover {
+    text-decoration: underline;
+}
+
+/* Section Styling */
+h2 {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--accent);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 8px;
+    margin: 3rem 0 1.5rem 0;
+}
+
+/* Projects & Items */
+.project {
+    margin-bottom: 2rem;
+}
+
+.project h3 {
+    margin: 0 0 0.25rem 0;
+    font-size: 1.25rem;
+}
+
+.tags {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    background-color: var(--accent-soft);
+    color: var(--accent);
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-bottom: 0.75rem;
+}
+
+.project p {
+    margin: 0.5rem 0;
+    color: var(--secondary);
+}
+
+.project-link {
+    font-size: 0.9rem;
+    color: var(--text);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.project-link:hover {
+    color: var(--accent);
+}
+
+/* Skills Grid */
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+}
+
+.skill-category strong {
+    display: block;
+    font-size: 0.9rem;
+    margin-bottom: 0.25rem;
+}
+
+.skill-category p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--secondary);
+}
+
+/* Print Optimization */
+@media print {
+    body { padding: 0; color: #000; }
+    .container { max-width: 100%; }
+    .contact-links a { color: #000; text-decoration: underline; }
+    h2 { border-bottom: 1px solid #ccc; color: #333; }
+    .tags { border: 1px solid #ccc; background: transparent; color: #333; }
+}
